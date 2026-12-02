@@ -29,7 +29,7 @@ router.post("/mentors", authenticateUser, async (req, res) => {
 
         console.log("Mentor Registered:", mentor._id);
 
-        return res.redirect("/pages/network.html");
+        return res.redirect("/mentorship");
 
     } catch (error) {
 

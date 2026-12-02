@@ -38,7 +38,7 @@ const upload = multer({ storage });
 router.post(
     "/postjob",
     authenticateUser,
-    upload.single("company-logo"),
+    upload.single("companyLogo"),
     async (req, res) => {
 
         try {
@@ -79,16 +79,66 @@ router.post(
 
             console.log("Job Posted:", job._id);
 
-            return res.redirect("/");
+            if (req.headers.accept && req.headers.accept.includes("application/json")) {
+                return res.status(201).json({
+                    success: true,
+                    message: "Job posted successfully",
+                    job
+                });
+            }
+
+            return res.redirect("/jobs-board");
 
         } catch (error) {
 
             console.error(error);
 
+            if (req.headers.accept && req.headers.accept.includes("application/json")) {
+                return res.status(500).json({
+                    success: false,
+                    message: "Unable to post job."
+                });
+            }
+
             return res.status(500).send("Unable to post job.");
 
         }
 
+    }
+);
+
+// ===========================================
+// Submit Job Application
+// ===========================================
+
+router.post(
+    "/jobapply",
+    upload.single("resume"),
+    async (req, res) => {
+        try {
+            const fullName = req.body["full-name"];
+            const email = req.body.email;
+
+            if (!fullName || !email) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Full name and email are required."
+                });
+            }
+
+            return res.status(201).json({
+                success: true,
+                message: "Job application submitted successfully.",
+                applicant: fullName,
+                resumeFile: req.file ? `/uploads/${req.file.filename}` : null
+            });
+        } catch (error) {
+            console.error("Job Application Error:", error);
+            return res.status(500).json({
+                success: false,
+                message: "Unable to submit job application."
+            });
+        }
     }
 );
 

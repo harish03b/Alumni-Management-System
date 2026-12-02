@@ -1,36 +1,39 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const loginText = document.getElementById('loginText');
-    const signupText = document.getElementById('signupText');
-    const switchButton = document.getElementById('switchButton');
-  
-    function setSignupState() {
-      signupText.classList.add('active');
-      loginText.classList.remove('active');
-      switchButton.style.left = '105px';
-      switchButton.style.backgroundColor = 'var(--button-signup-color)';
-    }
-  
-    function setLoginState() {
-      loginText.classList.add('active');
-      signupText.classList.remove('active');
-      switchButton.style.left = '0px';
-      switchButton.style.backgroundColor = 'var(--button-login-color)';
-    }
-  
-    loginText.addEventListener('click', function () {
-      setLoginState();
-      window.location.href = 'login.html';
+document.addEventListener("DOMContentLoaded", () => {
+    const loginText = document.getElementById("loginText");
+    const signupText = document.getElementById("signupText");
+    const switchContainer = document.getElementById("switchContainer");
+
+    if (!loginText || !signupText || !switchContainer) return;
+
+    const setSignupState = () => {
+        signupText.classList.add("active");
+        loginText.classList.remove("active");
+        switchContainer.classList.add("is-signup");
+    };
+
+    const setLoginState = () => {
+        loginText.classList.add("active");
+        signupText.classList.remove("active");
+        switchContainer.classList.remove("is-signup");
+    };
+
+    loginText.addEventListener("click", () => {
+        setLoginState();
+        if (!window.location.pathname.includes("login")) {
+            window.location.href = "/login";
+        }
     });
-  
-    signupText.addEventListener('click', function () {
-      setSignupState();
-      window.location.href = 'signup.html';
+
+    signupText.addEventListener("click", () => {
+        setSignupState();
+        if (!window.location.pathname.includes("signup")) {
+            window.location.href = "/signup";
+        }
     });
-  
-    if (window.location.href.includes('signup.html')) {
-      setSignupState();
+
+    if (window.location.pathname.includes("signup")) {
+        setSignupState();
     } else {
-      setLoginState();
+        setLoginState();
     }
-  });
-  
+});

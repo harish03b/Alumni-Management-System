@@ -1,92 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Alumni Association</title>
-        <link rel="stylesheet" href="/css/styles.css">
-    </head>
-    <body>
-        <header>
-            <h1 class="aa">Alumni Association</h1>
-            <nav>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event - Alumni Association</title>
+    <link rel="stylesheet" href="/css/design-system.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand-link"><span class="brand-highlight">Alumni</span> Association</a>
+            <nav class="site-nav" aria-label="Main navigation">
                 <ul>
-                    <li><a class="back" href="/events">Back</a></li>
                     <li><a href="/">Home</a></li>
-                    <li><a href="#">About</a></li>
-                    <li><a href="/pages/upcome.html">Events</a></li>
-                    <li><a href="#">Contact</a></li>
+                    <li><a href="/network">Networking</a></li>
+                    <li><a href="/directory">Directory</a></li>
+                    <li><a href="/events" class="is-active">Events</a></li>
+                    <li><a href="/donations">Donations</a></li>
+                    <li><a href="/#about">About</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                    <li>
+                        <a href="/login" class="nav-profile-link" id="navProfileLink">
+                            <img src="/images/User_Profile.png" alt="User profile" class="nav-profile-img">
+                            <span id="navAuthLabel">Login</span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
-        </header>
+        </div>
+    </header>
 
-        <div class="container">
-            <div class="events-section">
-                <h2 class="title">Events & Engagement</h2>
-                <div class="form-section">
-                    <h2>Create Event</h2>
+    <main class="page-main">
+        <div class="breadcrumb">
+            <a href="/">Home</a> &rsaquo; <a href="/events">Events</a> &rsaquo; <span>Create Event</span>
+        </div>
+
+        <div class="page-banner">
+            <h2>Create New Event</h2>
+            <p>Publish an alumni reunion, webinar, or networking meetup</p>
+        </div>
+
+        <div class="split-layout">
+            <section class="surface-card">
+                <h3 class="section-heading">Event Details</h3>
+                <form id="createEventForm">
                     <div class="form-group">
                         <label for="title">Title</label>
-                        <input type="text" id="title" name="title">
+                        <input type="text" id="title" name="title" required>
                     </div>
                     <div class="form-group">
                         <label for="type">Type</label>
-                        <input type="text" id="type" name="type">
+                        <input type="text" id="type" name="type" placeholder="e.g., Reunion, Webinar, Workshop" required>
                     </div>
                     <div class="form-group">
                         <label for="mode">Mode</label>
-                        <select id="mode" name="mode">
+                        <select id="mode" name="mode" required>
                             <option value="online">Online</option>
                             <option value="offline">Offline</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="date">Date</label>
-                        <input type="date" id="date" name="date">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Time</label>
+                            <input type="time" id="time" name="time" required>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="time">Time</label>
-                        <input type="time" id="time" name="time">
+                    <div class="button-group">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Create Event</button>
+                        <a href="/events/upcoming" class="btn btn-outline">View Upcoming Events</a>
+                        <a href="/events" class="btn btn-outline">Back to Events Hub</a>
                     </div>
-                    <div class="form-group">
-                        <button type="submit" id="submitBtn">Submit</button>
-                    </div>
-                </div>
-            </div>
+                </form>
+            </section>
 
-            <div class="categories-section">
-                <h2>Categories</h2>
-                <ul>
-                    <div class="user">
-                        <img class="pm" src="/images/user-management.png">
-                        <li><a href="#">User Management</a></li>
-                    </div>
-
-                    <div class="Network">
-                        <img class="NaC" src="/images/Network-People-PNG-File.png">
-                        <li><a href="/pages/network.html">Networking & Careers</a></li>
-                    </div>
-
-                    <div class="Event">
-                        <img class="eNe" src="/images/Events_Management.png"> 
-                        <li><a href="/events">Event & Engagement</a></li>
-                    </div>
-
-                    <div class="Donate">
-                        <img class="don" src="/images/Donation.png">
-                        <li><a href="/pages/donation.html">Donations</a></li>
-                    </div>
+            <aside class="categories-sidebar" aria-label="Platform Categories">
+                <h3>Categories</h3>
+                <ul class="category-list">
+                    <li>
+                        <a href="/profile" class="category-link">
+                            <img src="/images/user-management.png" alt="User Management" class="category-thumb">
+                            <span>User Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/network" class="category-link">
+                            <img src="/images/Network-People-PNG-File.png" alt="Networking and Career" class="category-thumb">
+                            <span>Networking &amp; Careers</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/events" class="category-link is-active">
+                            <img src="/images/Events_Management.png" alt="Events and Engagement" class="category-thumb">
+                            <span>Events &amp; Engagement</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/donations" class="category-link">
+                            <img src="/images/Donation.png" alt="Donations" class="category-thumb">
+                            <span>Donations</span>
+                        </a>
+                    </li>
                 </ul>
+            </aside>
+        </div>
+    </main>
+
+    <div id="popupModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p id="popupMessage">Event Created Successfully!</p>
+            <div class="button-group">
+                <a href="/events/upcoming" class="btn btn-primary btn-block">View Upcoming Events</a>
             </div>
         </div>
+    </div>
 
-        <div id="popupModal" class="modal">
-            <div class="modal-content">
-                <span class="close">&times;</span>
-                <p id="popupMessage">🎉Event Created Successfully!</p>
-            </div>
-        </div>
+    <footer class="site-footer">
+        <p>&copy; 2026 Alumni Association Platform. All rights reserved.</p>
+    </footer>
 
-        <script src="/js/popup.js"></script>
-    </body>
+    <script src="/js/common.js"></script>
+    <script src="/js/popup.js"></script>
+</body>
 </html>

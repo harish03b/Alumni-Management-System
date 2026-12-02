@@ -25,7 +25,7 @@ router.post("/api/events", authenticateUser, async (req, res) => {
             return res.status(400).send("All fields are required.");
         }
 
-        await Event.create({
+        const event = await Event.create({
             title,
             type,
             mode,
@@ -33,7 +33,18 @@ router.post("/api/events", authenticateUser, async (req, res) => {
             time
         });
 
-        return res.redirect("/pages/firsteventpage.html");
+        if (
+            req.is("application/json") ||
+            (req.headers.accept && req.headers.accept.includes("application/json"))
+        ) {
+            return res.status(201).json({
+                success: true,
+                message: "Event created successfully!",
+                event
+            });
+        }
+
+        return res.redirect("/events");
 
     } catch (error) {
 

@@ -3,91 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Search Jobs by Location or Company</title>
-    <link rel="stylesheet" href="location-search-form-css.css">
-   
+    <title>Alumni Directory &amp; Location Search - Alumni Association</title>
+    <link rel="stylesheet" href="/css/design-system.css">
 </head>
 <body>
-    <header>
-        <h1 class="aa">Alumni Association</h1>
-        <nav>
-            <ul>
-                <li><a href="alumini.html">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact</a></li>
-                <li><a href="#">Events</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand-link"><span class="brand-highlight">Alumni</span> Association</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/network">Networking</a></li>
+                    <li><a href="/directory" class="is-active">Directory</a></li>
+                    <li><a href="/events">Events</a></li>
+                    <li><a href="/donations">Donations</a></li>
+                    <li><a href="/#about">About</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                    <li>
+                        <a href="/login" class="nav-profile-link" id="navProfileLink">
+                            <img src="/images/User_Profile.png" alt="User profile" class="nav-profile-img">
+                            <span id="navAuthLabel">Login</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main class="Container">
-        <section class="search-form-section">
-            <h2 class="title">Search Jobs by Location or Company</h2>
-            <form id="location-search-form" action="/search" method="post">
-                <div class="search-group">
-                    <label for="locationsearch">Search by Location:</label>
-                    <input type="text" id="locationsearch" name="locationsearch" placeholder="Enter city, state, or country">
-                </div>
-            
-                <div class="search-group">
-                    <label for="companysearch">Search by Company:</label>
-                    <input type="text" id="companysearch" name="companysearch" placeholder="Enter company name">
-                </div>
-            
-                <button type="submit" class="search-btn">Search</button>
-            </form>
-             <div class="container">
-         <h2>All Alumni Data</h2>
-         <br>
-        <!-- Table to display user data -->
-        <table id="user-table">
-            <thead>
-                <tr>
-                    <th>First Name</th>
-                    <th>Last Name</th>
-                    <th>User Type</th>
-                    <th>Email</th>
-                    <th>Address</th>
-                </tr>
-            </thead>
-            <tbody id="all-users" ></tbody>
-        </table>
-    </div>
-            
-        </section>
+    <main class="page-main">
+        <div class="breadcrumb">
+            <a href="/">Home</a> &rsaquo; <a href="/network">Networking &amp; Career</a> &rsaquo; <span>Alumni Directory</span>
+        </div>
 
-        <aside class="categories-section">
-            <h2>Categories</h2>
-            <ul>
-                <div class="user">
-                    <img class="pm" src="user-management.png" height="200px"/>
-                    <li><br>
-                        <a href="#">User Management</a>
+        <div class="page-banner">
+            <h2>Alumni Directory &amp; Location Search</h2>
+            <p>Find alumni, students, and faculty by city, state, or keyword</p>
+        </div>
+
+        <div class="split-layout">
+            <section class="surface-card">
+                <form id="location-search-form" action="/search" method="post">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="locationsearch">Search by Location:</label>
+                            <input type="text" id="locationsearch" name="locationsearch" placeholder="Enter city, state, or country">
+                        </div>
+                        <div class="form-group">
+                            <label for="companysearch">Search by Name / Role / Email:</label>
+                            <input type="text" id="companysearch" name="companysearch" placeholder="Enter name, role, or keyword">
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Search Directory</button>
+                        <button type="button" id="resetDirectoryBtn" class="btn btn-outline">Show All Members</button>
+                    </div>
+                </form>
+
+                <h3 class="form-section-title">All Alumni Data</h3>
+                <div class="table-wrap">
+                    <table id="user-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>User Type</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-users"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <aside class="categories-sidebar" aria-label="Platform Categories">
+                <h3>Categories</h3>
+                <ul class="category-list">
+                    <li>
+                        <a href="/profile" class="category-link">
+                            <img src="/images/user-management.png" alt="User Management" class="category-thumb">
+                            <span>User Management</span>
+                        </a>
                     </li>
-                </div>
-
-                <div class="Network">
-                    <img class="NaC" src="Network-People-PNG-File.png" height="200px"/>
-                    <li><a href="networking-career-vertical-html (1).html">Networking & Careers</a></li>
-                </div>
-
-                <div class="Event">
-                    <img class="eNe" src="Events_Management.png"  height="200px"/>
-                    <li><a href="#">Event & Engagement</a></li>
-                </div>
-
-                <div class="Donate">
-                    <img class="don" src="Donation.png" height="200px"/>
-                    <li><br><a href="#">Donations</a></li>
-                </div>
-            </ul>
-        </aside>
+                    <li>
+                        <a href="/network" class="category-link is-active">
+                            <img src="/images/Network-People-PNG-File.png" alt="Networking and Career" class="category-thumb">
+                            <span>Networking &amp; Careers</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/events" class="category-link">
+                            <img src="/images/Events_Management.png" alt="Events and Engagement" class="category-thumb">
+                            <span>Events &amp; Engagement</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/donations" class="category-link">
+                            <img src="/images/Donation.png" alt="Donations" class="category-thumb">
+                            <span>Donations</span>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+        </div>
     </main>
-   
-    <script src="script1.js" >
 
+    <footer class="site-footer">
+        <p>&copy; 2026 Alumni Association Platform. All rights reserved.</p>
+    </footer>
 
-    </script>
-        
+    <script src="/js/common.js"></script>
+    <script src="/js/script1.js"></script>
 </body>
 </html>

@@ -107,33 +107,43 @@ app.use("/", searchRoutes);
 // Frontend Pages
 // ============================================
 
-app.get("/", (req, res) => {
-    res.sendFile(path.join(clientPath, "pages", "alumini.html"));
-});
+const sendPage = (pageName) => (req, res) => {
+    res.sendFile(path.join(clientPath, "pages", pageName));
+};
 
-app.get("/login", (req, res) => {
-    res.sendFile(path.join(clientPath, "pages", "login.html"));
-});
+app.get("/", sendPage("alumini.html"));
+app.get("/alumini.html", (req, res) => res.redirect(301, "/"));
 
-app.get("/signup", (req, res) => {
-    res.sendFile(path.join(clientPath, "pages", "signup.html"));
-});
+app.get("/login", sendPage("login.html"));
+app.get("/signup", sendPage("signup.html"));
+app.get("/profile", sendPage("manage-profile.html"));
 
-app.get("/events", (req, res) => {
-    res.sendFile(path.join(clientPath, "pages", "firsteventpage.html"));
-});
+app.get("/network", sendPage("network.html"));
+app.get("/networking-career-vertical-html (1).html", (req, res) => res.redirect(301, "/network"));
+app.get("/networking-career-vertical-html%20(1).html", (req, res) => res.redirect(301, "/network"));
+app.get("/pages/networking-career-vertical-html (1).html", (req, res) => res.redirect(301, "/network"));
+app.get("/pages/networking-career-vertical-html%20(1).html", (req, res) => res.redirect(301, "/network"));
 
-app.get("/network", (req, res) => {
-    res.sendFile(path.join(clientPath, "pages", "network.html"));
-});
+app.get("/directory", sendPage("location-search-form-html.html"));
+app.get("/mentorship", sendPage("mentors.html"));
+app.get("/mentorship/apply", sendPage("mentorship-form-html.html"));
 
-app.get("/networking-career-vertical-html (1).html", (req, res) => {
-    res.sendFile(path.join(clientPath, "pages", "network.html"));
-});
+app.get("/jobs-board", sendPage("job-application-form-html.html"));
+app.get("/jobs-board/post", sendPage("job-posting-form-html.html"));
+app.get("/jobs-board/apply", sendPage("jobapply.html"));
+app.get("/pages/postjob.html", (req, res) => res.redirect(301, "/jobs-board/post"));
 
-app.get("/networking-career-vertical-html%20(1).html", (req, res) => {
-    res.sendFile(path.join(clientPath, "pages", "network.html"));
-});
+app.get("/events", sendPage("firsteventpage.html"));
+app.get("/events/create", sendPage("time.html"));
+app.get("/events/upcoming", sendPage("upcome.html"));
+
+app.get("/donations", sendPage("donation.html"));
+app.get("/donation.html", (req, res) => res.redirect(301, "/donations"));
+app.get("/pages/donar.html", (req, res) => res.redirect(301, "/donations"));
+app.get("/donations/amount", sendPage("amount.html"));
+app.get("/donations/payment", sendPage("payment.html"));
+app.get("/donations/bank", sendPage("bank.html"));
+app.get("/donations/success", sendPage("popup.html"));
 
 // ============================================
 // Start Server

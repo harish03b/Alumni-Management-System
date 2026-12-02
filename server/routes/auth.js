@@ -124,7 +124,7 @@ router.post("/login", async (req, res) => {
     maxAge: 24 * 60 * 60 * 1000
 });
 
-        return res.redirect("/");
+        return res.redirect("/?message=login-success");
 
     } catch (error) {
 
@@ -134,6 +134,30 @@ router.post("/login", async (req, res) => {
 
     }
 
+});
+
+// ===========================================
+// Current Session Info
+// ===========================================
+router.get("/api/auth/me", (req, res) => {
+    try {
+        const token = req.cookies.token;
+        if (!token) {
+            return res.json({ authenticated: false, user: null });
+        }
+
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        return res.json({
+            authenticated: true,
+            user: {
+                id: decoded.id,
+                username: decoded.username,
+                role: decoded.role
+            }
+        });
+    } catch (error) {
+        return res.json({ authenticated: false, user: null });
+    }
 });
 
 // ===========================================

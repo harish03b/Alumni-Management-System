@@ -3,50 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Listings</title>
-    <link rel="stylesheet" href="job-application-form-css.css"> <!-- Link to your CSS file -->
+    <title>Job Listings - Alumni Association</title>
+    <link rel="stylesheet" href="/css/design-system.css">
 </head>
 <body>
-    <header>
-        <h1 class="aa">Alumni Association</h1>
-        <nav>
-            <ul>
-                <li><a href="alumini.html">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact</a></li>
-                <li><a href="#">Events</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand-link"><span class="brand-highlight">Alumni</span> Association</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/network" class="is-active">Networking</a></li>
+                    <li><a href="/directory">Directory</a></li>
+                    <li><a href="/events">Events</a></li>
+                    <li><a href="/donations">Donations</a></li>
+                    <li><a href="/#about">About</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                    <li>
+                        <a href="/login" class="nav-profile-link" id="navProfileLink">
+                            <img src="/images/User_Profile.png" alt="User profile" class="nav-profile-img">
+                            <span id="navAuthLabel">Login</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main class="container">
-        <section class="search-section">
-            <h2 class="title">Search Job Listings</h2>
-            <input type="text" id="search-input" placeholder="Search by job title or company name">
-            <button id="search-button">Search</button>
-        </section>
+    <main class="page-main">
+        <div class="breadcrumb">
+            <a href="/">Home</a> &rsaquo; <a href="/network">Networking &amp; Career</a> &rsaquo; <span>Job Listings</span>
+        </div>
 
-        <section class="table-section">
+        <div class="page-banner">
             <h2>Job Listings</h2>
-            <table id="jobs-table">
-                <thead>
-                    <tr>
-                        <th>Job Title</th>
-                        <th>Company Name</th>
-                        <th>Location</th>
-                        <th>Description</th>
-                        <th>Contact Person</th>
-                        <th>Contact Email</th>
-                        <th>Application</th>
-                    </tr>
-                </thead>
-                <tbody id="jobs-table-body">
-                    <!-- Job listings will be populated here -->
-                </tbody>
-            </table>
+            <p>Browse career opportunities shared by alumni employers</p>
+        </div>
+
+        <section class="surface-card">
+            <div class="search-bar-row">
+                <input type="text" id="search-input" placeholder="Search by job title, company name, or location">
+                <button type="button" id="search-button" class="btn btn-primary">Search</button>
+                <a href="/jobs-board/post" class="btn btn-accent">Post a Job</a>
+            </div>
+
+            <div class="table-wrap">
+                <table id="jobs-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Company Name</th>
+                            <th>Location</th>
+                            <th>Description</th>
+                            <th>Contact Person</th>
+                            <th>Contact Email</th>
+                            <th>Application</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobs-table-body"></tbody>
+                </table>
+            </div>
         </section>
     </main>
 
-    <script src="jobs.js"></script> <!-- Link to your JavaScript file -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Alumni Association Platform. All rights reserved.</p>
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/jobs.js"></script>
 </body>
 </html>

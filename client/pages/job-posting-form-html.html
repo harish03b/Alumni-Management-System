@@ -3,102 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Post a Job</title>
-   <link rel="stylesheet" href="job-posting-form-css.css">
+    <title>Post a Job - Alumni Association</title>
+    <link rel="stylesheet" href="/css/design-system.css">
 </head>
 <body>
-    <header>
-        <h1 class="aa">Alumni Association</h1>
-        <nav>
-            <ul>
-                <li><a href="alumini.html">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact</a></li>
-                <li><a href="#">Events</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand-link"><span class="brand-highlight">Alumni</span> Association</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/network" class="is-active">Networking</a></li>
+                    <li><a href="/directory">Directory</a></li>
+                    <li><a href="/events">Events</a></li>
+                    <li><a href="/donations">Donations</a></li>
+                    <li><a href="/#about">About</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                    <li>
+                        <a href="/login" class="nav-profile-link" id="navProfileLink">
+                            <img src="/images/User_Profile.png" alt="User profile" class="nav-profile-img">
+                            <span id="navAuthLabel">Login</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main class="container">
-        <section class="form-section">
-            <h2 class="title">Post a Job</h2>
+    <main class="page-main page-main--narrow">
+        <div class="breadcrumb">
+            <a href="/">Home</a> &rsaquo; <a href="/network">Networking &amp; Career</a> &rsaquo; <a href="/jobs-board">Job Listings</a> &rsaquo; <span>Post a Job</span>
+        </div>
+
+        <div class="page-banner">
+            <h2>Post a Job</h2>
+            <p>Share an open role with the alumni and student community</p>
+        </div>
+
+        <section class="surface-card">
+            <div id="postJobStatus" class="status-banner"></div>
+
             <form id="job-posting-form" action="/postjob" method="post" enctype="multipart/form-data">
+                <h3 class="form-section-title">Job Information</h3>
                 <div class="form-group">
-                    <h3>Job Information</h3>
                     <label for="jobTitle">Job Title:</label>
                     <input type="text" id="jobTitle" name="jobTitle" required>
-
-                    <label for="companyName">Company Name:</label>
-                    <input type="text" id="companyName" name="companyName" required>
-
-                    <label for="jobLocation">Job Location:</label>
-                    <input type="text" id="jobLocation" name="jobLocation" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyName">Company Name:</label>
+                        <input type="text" id="companyName" name="companyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobLocation">Job Location:</label>
+                        <input type="text" id="jobLocation" name="jobLocation" required>
+                    </div>
                 </div>
 
+                <h3 class="form-section-title">Job Details</h3>
                 <div class="form-group">
-                    <h3>Job Details</h3>
                     <label for="jobDescription">Job Description:</label>
                     <textarea id="jobDescription" name="jobDescription" rows="4" required></textarea>
-
+                </div>
+                <div class="form-group">
                     <label for="qualifications">Qualifications:</label>
                     <textarea id="qualifications" name="qualifications" rows="4" required></textarea>
-
+                </div>
+                <div class="form-group">
                     <label for="salaryRange">Salary Range:</label>
-                    <input type="text" id="salaryRange" name="salaryRange">
+                    <input type="text" id="salaryRange" name="salaryRange" placeholder="e.g., ₹6,00,000 - ₹10,00,000">
                 </div>
 
+                <h3 class="form-section-title">Contact Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contactPerson">Contact Person:</label>
+                        <input type="text" id="contactPerson" name="contactPerson" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Contact Email:</label>
+                        <input type="email" id="contactEmail" name="contactEmail" required>
+                    </div>
+                </div>
                 <div class="form-group">
-                    <h3>Contact Information</h3>
-                    <label for="contactPerson">Contact Person:</label>
-                    <input type="text" id="contactPerson" name="contactPerson" required>
-
-                    <label for="contactEmail">Contact Email:</label>
-                    <input type="email" id="contactEmail" name="contactEmail" required>
-
                     <label for="contactPhone">Contact Phone:</label>
                     <input type="tel" id="contactPhone" name="contactPhone">
                 </div>
 
-                <div class="form-group">
-                    <h3>Additional Information</h3>
-                    <label for="postingDuration">Posting Duration (in days):</label>
-                    <input type="number" id="postingDuration" name="postingDuration" min="1" required>
-
-                    <label for="companyLogo">Upload Company Logo (optional):</label>
-                    <input type="file" id="companyLogo" name="companyLogo" accept="image/*">
+                <h3 class="form-section-title">Additional Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="postingDuration">Posting Duration (in days):</label>
+                        <input type="number" id="postingDuration" name="postingDuration" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="companyLogo">Upload Company Logo (optional):</label>
+                        <input type="file" id="companyLogo" name="companyLogo" accept="image/*">
+                    </div>
                 </div>
 
-                <button type="submit" class="submit-btn">Post Job</button>
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Post Job</button>
+                    <a href="/jobs-board" class="btn btn-outline">View Job Listings</a>
+                </div>
             </form>
         </section>
     </main>
 
-    <script>
-        const form = document.getElementById('job-posting-form');
+    <footer class="site-footer">
+        <p>&copy; 2026 Alumni Association Platform. All rights reserved.</p>
+    </footer>
 
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const formData = new FormData(form);
-
-            // Send the form data to the server
-            try {
-                const response = await fetch('/postjob', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                if (response.ok) {
-                    alert('Job posted successfully');
-                    form.reset(); // Reset the form after successful submission
-                } else {
-                    alert('Failed to post job');
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('An error occurred while posting the job');
-            }
-        });
-    </script>
+    <script src="/js/common.js"></script>
+    <script src="/js/job_post.js"></script>
 </body>
 </html>

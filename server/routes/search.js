@@ -13,43 +13,32 @@ router.post("/search", async (req, res) => {
 
     try {
 
-        const { locationsearch } = req.body;
+        const locationTerm = (req.body.locationsearch || "").trim();
+        const keywordTerm = (req.body.companysearch || "").trim();
 
-        if (!locationsearch) {
+        const query = {};
 
-            return res.status(400).json({
-
-                success: false,
-
-                message: "Location search term is required."
-
-            });
-
-        }
-
-        const users = await User.find({
-
-            address: {
-
-                $regex: locationsearch,
-
+        if (locationTerm) {
+            query.address = {
+                $regex: locationTerm,
                 $options: "i"
-
-            }
-
-        });
-
-        if (users.length === 0) {
-
-            return res.status(404).json({
-
-                success: false,
-
-                message: "No users found."
-
-            });
-
+            };
         }
+
+        if (keywordTerm) {
+            query.$or = [
+                { firstName: { $regex: keywordTerm, $options: "i" } },
+                { lastName: { $regex: keywordTerm, $options: "i" } },
+                { userType: { $regex: keywordTerm, $options: "i" } },
+                { email: { $regex: keywordTerm, $options: "i" } },
+                { address: { $regex: keywordTerm, $options: "i" } }
+            ];
+        }
+
+        const users = await User.find(
+            query,
+            "firstName lastName userType email address"
+        );
 
         return res.status(200).json(users);
 

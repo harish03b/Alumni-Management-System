@@ -3,99 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alumni Mentorship Program</title>
-    <link rel="stylesheet" href="mentorship-form-css.css">
+    <title>Become a Mentor - Alumni Association</title>
+    <link rel="stylesheet" href="/css/design-system.css">
 </head>
 <body>
-    <header>
-        <h1 class="aa">Alumni Association</h1>
-        <nav>
-            <ul>
-                <li><a href="alumini.html">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact</a></li>
-                <li><a href="#">Events</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand-link"><span class="brand-highlight">Alumni</span> Association</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/network" class="is-active">Networking</a></li>
+                    <li><a href="/directory">Directory</a></li>
+                    <li><a href="/events">Events</a></li>
+                    <li><a href="/donations">Donations</a></li>
+                    <li><a href="/#about">About</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                    <li>
+                        <a href="/login" class="nav-profile-link" id="navProfileLink">
+                            <img src="/images/User_Profile.png" alt="User profile" class="nav-profile-img">
+                            <span id="navAuthLabel">Login</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main class="container">
-        <section class="form-section">
-            <h2 class="title">Alumni Mentorship Program</h2>
-            <form id="mentorship-form" action="/mentors" method="post">
-                <div class="form-group">
-                    <h3>Personal Information</h3>
-                    <label for="fullName">Full Name:</label>
-                    <input type="text" id="fullName" name="fullName" required>
+    <main class="page-main">
+        <div class="breadcrumb">
+            <a href="/">Home</a> &rsaquo; <a href="/network">Networking &amp; Career</a> &rsaquo; <span>Become a Mentor</span>
+        </div>
 
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
+        <div class="page-banner">
+            <h2>Alumni Mentorship Program</h2>
+            <p>Volunteer as a mentor to guide students and fellow alumni</p>
+        </div>
 
-                    <label for="phone">Phone Number:</label>
-                    <input type="tel" id="phone" name="phone">
+        <div class="split-layout">
+            <section class="surface-card">
+                <form id="mentorship-form" action="/mentors" method="post">
+                    <h3 class="form-section-title">Personal Information</h3>
+                    <div class="form-group">
+                        <label for="fullName">Full Name:</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number:</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="graduationYear">Year of Graduation:</label>
+                        <input type="number" id="graduationYear" name="graduationYear" required>
+                    </div>
 
-                    <label for="graduationYear">Year of Graduation:</label>
-                    <input type="number" id="graduationYear" name="graduationYear" required>
-                </div>
+                    <h3 class="form-section-title">Mentorship Information</h3>
+                    <div class="form-group">
+                        <label for="expertise">Area of Expertise:</label>
+                        <input type="text" id="expertise" name="expertise" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mentorshipMethod">Preferred Mentorship Method:</label>
+                            <select id="mentorshipMethod" name="mentorshipMethod" required>
+                                <option value="">Select an option</option>
+                                <option value="in-person">In-Person</option>
+                                <option value="virtual">Virtual (Zoom, Meet)</option>
+                                <option value="email">Email</option>
+                                <option value="phone">Phone</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="availability">Availability (Days/Times):</label>
+                            <input type="text" id="availability" name="availability" placeholder="e.g., Weekends 5-7 PM" required>
+                        </div>
+                    </div>
 
-                <div class="form-group">
-                    <h3>Mentorship Information</h3>
-                    <label for="expertise">Area of Expertise:</label>
-                    <input type="text" id="expertise" name="expertise" required>
+                    <h3 class="form-section-title">Additional Information</h3>
+                    <div class="form-group">
+                        <label for="goals">What do you hope to achieve as a mentor?</label>
+                        <textarea id="goals" name="goals" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="comments">Any additional comments:</label>
+                        <textarea id="comments" name="comments" rows="3"></textarea>
+                    </div>
 
-                    <label for="mentorshipMethod">Preferred Mentorship Method:</label>
-                    <select id="mentorshipMethod" name="mentorshipMethod" required>
-                        <option value="">Select an option</option>
-                        <option value="in-person">In-Person</option>
-                        <option value="virtual">Virtual (Zoom, Skype)</option>
-                        <option value="email">Email</option>
-                        <option value="phone">Phone</option>
-                    </select>
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Register as Mentor</button>
+                        <a href="/mentorship" class="btn btn-outline">View Mentor Directory</a>
+                    </div>
+                </form>
+            </section>
 
-                    <label for="availability">Availability (Days/Times):</label>
-                    <input type="text" id="availability" name="availability">
-                </div>
-
-                <div class="form-group">
-                    <h3>Additional Information</h3>
-                    <label for="goals">What do you hope to achieve as a mentor?</label>
-                    <textarea id="goals" name="goals" rows="4"></textarea>
-
-                    <label for="comments">Any additional comments:</label>
-                    <textarea id="comments" name="comments" rows="4"></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">Submit</button>
-            </form>
-        </section>
-
-        <aside class="categories-section">
-            <h2>Categories</h2>
-            <ul>
-                <!-- Categories Section -->
-                <div class="user">
-                    <img class="pm" src="user-management.png" height="200px"/>
-                    <li><br>
-                        <a href="#">User Management</a>
+            <aside class="categories-sidebar" aria-label="Platform Categories">
+                <h3>Categories</h3>
+                <ul class="category-list">
+                    <li>
+                        <a href="/profile" class="category-link">
+                            <img src="/images/user-management.png" alt="User Management" class="category-thumb">
+                            <span>User Management</span>
+                        </a>
                     </li>
-                </div>
-
-                <div class="Network">
-                    <img class="NaC" src="Network-People-PNG-File.png" height="200px"/>
-                    <li><a href="networking-career-vertical-html (1).html">Networking & Careers</a></li>
-                </div>
-
-                <div class="Event">
-                    <img class="eNe" src="Events_Management.png"  height="200px"/>
-                    <li><a href="#">Event & Engagement</a></li>
-                </div>
-
-                <div class="Donate">
-                    <img class="don" src="Donation.png" height="200px"/>
-                    <li><br><a href="#">Donations</a></li>
-                </div>
-            </ul>
-        </aside>
+                    <li>
+                        <a href="/network" class="category-link is-active">
+                            <img src="/images/Network-People-PNG-File.png" alt="Networking and Career" class="category-thumb">
+                            <span>Networking &amp; Careers</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/events" class="category-link">
+                            <img src="/images/Events_Management.png" alt="Events and Engagement" class="category-thumb">
+                            <span>Events &amp; Engagement</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/donations" class="category-link">
+                            <img src="/images/Donation.png" alt="Donations" class="category-thumb">
+                            <span>Donations</span>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+        </div>
     </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Alumni Association Platform. All rights reserved.</p>
+    </footer>
+
+    <script src="/js/common.js"></script>
 </body>
 </html>

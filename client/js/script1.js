@@ -1,128 +1,92 @@
-document.addEventListener('DOMContentLoaded', async function() {
-    // Fetch all users from the server when the page loads
+document.addEventListener("DOMContentLoaded", async () => {
+    const userContainer = document.getElementById("all-users");
+    const form = document.getElementById("location-search-form");
+    const resetBtn = document.getElementById("resetDirectoryBtn");
+
+    if (!userContainer) return;
+
+    const renderUsers = (users) => {
+        userContainer.innerHTML = "";
+        if (!Array.isArray(users) || users.length === 0) {
+            const row = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 5;
+            td.className = "no-results";
+            td.textContent = "No matching alumni or members found.";
+            row.appendChild(td);
+            userContainer.appendChild(row);
+            return;
+        }
+
+        users.forEach((user) => {
+            const row = document.createElement("tr");
+            [user.firstName, user.lastName, user.userType, user.email, user.address].forEach((val) => {
+                const td = document.createElement("td");
+                td.textContent = val || "-";
+                row.appendChild(td);
+            });
+            userContainer.appendChild(row);
+        });
+    };
+
+    const renderError = (message) => {
+        userContainer.innerHTML = "";
+        const row = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 5;
+        td.className = "error-message";
+        td.textContent = message;
+        row.appendChild(td);
+        userContainer.appendChild(row);
+    };
+
+    const fetchAllUsers = async () => {
+        try {
+            const response = await fetch("/all-users");
+            if (!response.ok) {
+                renderError("Failed to fetch user data.");
+                return;
+            }
+            const users = await response.json();
+            renderUsers(users);
+        } catch (error) {
+            console.error("Error fetching users:", error);
+            renderError("An error occurred while fetching user data.");
+        }
+    };
+
     await fetchAllUsers();
 
-    // Add event listener for the search form submission
-    const form = document.getElementById('location-search-form');
-    form.addEventListener('submit', async function(event) {
-        event.preventDefault(); // Prevent form from refreshing the page
+    if (form) {
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const locationsearch = (document.getElementById("locationsearch")?.value || "").trim();
+            const companysearch = (document.getElementById("companysearch")?.value || "").trim();
 
-        const location = document.getElementById('locationsearch').value;
+            try {
+                const response = await fetch("/search", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ locationsearch, companysearch })
+                });
 
-        try {
-            // Send POST request to the back-end with search data
-            const response = await fetch('/search', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ locationsearch: location })
-            });
-
-            if (response.ok) {
-                const searchResults = await response.json();
-                clearPreviousResults();
-
-                // Display search results on the page
-                if (Array.isArray(searchResults) && searchResults.length > 0) {
-                    displaySearchResults(searchResults);
+                if (response.ok) {
+                    const results = await response.json();
+                    renderUsers(results);
                 } else {
-                    displayNoResultsMessage();
+                    renderError("No users found matching your search.");
                 }
-            } else {
-                console.error('Failed to fetch search results');
-                displayErrorMessage('No users found in the specified location.');
+            } catch (error) {
+                console.error("Error searching users:", error);
+                renderError("Error occurred while fetching search results.");
             }
-        } catch (error) {
-            console.error('Error:', error);
-            displayErrorMessage('Error occurred while fetching search results.');
-        }
-    });
-
-    // Function to fetch all users
-    async function fetchAllUsers() {
-        try {
-            // Send GET request to fetch all users
-            const response = await fetch('/all-users', {
-                method: 'GET'
-            });
-
-            // Handle response from the server
-            if (response.ok) {
-                const users = await response.json();
-                console.log(users); // Log the fetched users
-
-                // Display all users
-                if (users.length > 0) {
-                    displayAllUsers(users);
-                } else {
-                    displayNoResultsMessage();
-                }
-            } else {
-                console.error('Failed to fetch user data');
-                displayErrorMessage('Failed to fetch user data.');
-            }
-        } catch (error) {
-            console.error('Error:', error);
-            displayErrorMessage('An error occurred while fetching user data.');
-        }
-    }
-
-    // Function to display all users in the table
-    function displayAllUsers(users) {
-        const userContainer = document.getElementById('all-users');
-        userContainer.innerHTML = ''; // Clear any existing content
-
-        users.forEach(user => {
-            const userRow = document.createElement('tr');
-            userRow.innerHTML = `
-                <td>${user.firstName}</td>
-                <td>${user.lastName}</td>
-                <td>${user.userType}</td>
-                <td>${user.email}</td>
-                <td>${user.address}</td>
-            `;
-            userContainer.appendChild(userRow);
         });
     }
 
-    // Function to display search results in the table
-    function displaySearchResults(results) {
-        const userContainer = document.getElementById('all-users');
-        userContainer.innerHTML = ''; // Clear any existing content
-
-        results.forEach(user => {
-            const userRow = document.createElement('tr');
-            userRow.innerHTML = `
-                <td>${user.firstName}</td>
-                <td>${user.lastName}</td>
-                <td>${user.userType}</td>
-                <td>${user.email}</td>
-                <td>${user.address}</td>
-            `;
-            userContainer.appendChild(userRow);
+    if (resetBtn) {
+        resetBtn.addEventListener("click", async () => {
+            if (form) form.reset();
+            await fetchAllUsers();
         });
-    }
-
-    // Function to clear previous results
-    function clearPreviousResults() {
-        const userContainer = document.getElementById('all-users');
-        userContainer.innerHTML = ''; // Clear any existing content
-    }
-
-    // Function to display message when no users are found
-    function displayNoResultsMessage() {
-        const userContainer = document.getElementById('all-users');
-        const noResultsRow = document.createElement('tr');
-        noResultsRow.innerHTML = `<td colspan="5" class="no-results">No users found in the database.</td>`;
-        userContainer.appendChild(noResultsRow);
-    }
-
-    // Function to display an error message
-    function displayErrorMessage(message) {
-        const userContainer = document.getElementById('all-users');
-        const errorRow = document.createElement('tr');
-        errorRow.innerHTML = `<td colspan="5" class="error-message">${message}</td>`;
-        userContainer.appendChild(errorRow);
     }
 });
