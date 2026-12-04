@@ -2,6 +2,10 @@
 
 A full-stack web application that helps educational institutions connect students, alumni, and faculty through networking, mentorship, job opportunities, event management, and donations.
 
+## 🚀 Live Demo
+
+[View the live application](https://alumni-management-system-4f7y.onrender.com/)
+
 The project is built using **Node.js**, **Express.js**, **MongoDB**, and **Vanilla HTML/CSS/JavaScript** following a modular backend architecture.
 
 ---
